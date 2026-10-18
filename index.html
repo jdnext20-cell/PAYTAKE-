@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PAYTAKE - Global FinTech Portal</title>
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #f0f2f5; display: flex; justify-content: center; min-height: 100vh; }
         .app-container { background: white; width: 100%; max-width: 420px; position: relative; box-shadow: 0 8px 30px rgba(0,0,0,0.1); overflow-x: hidden; min-height: 100vh; }
         
+        /* Auth Screen */
         .auth-card { padding: 30px 20px; }
         .auth-header { text-align: center; margin-bottom: 25px; }
         .auth-header h2 { color: #1976d2; font-size: 28px; font-weight: 800; }
@@ -21,10 +23,12 @@
         
         input, select { width: 100%; padding: 12px; margin: 6px 0 14px 0; border-radius: 8px; border: 1px solid #ddd; background: #fafafa; font-size: 14px; outline: none; }
         button { width: 100%; padding: 13px; background: #1976d2; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; margin-bottom: 8px; }
-        
+        button:active { opacity: 0.8; }
+
         .phone-group { display: flex; gap: 8px; }
         .country-select { width: 45%; font-size: 13px; }
 
+        /* Top Bar */
         .top-bar { background: #1976d2; color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
         .top-bar .icon-btn { font-size: 20px; cursor: pointer; }
         .top-bar .brand-title { font-weight: bold; font-size: 19px; letter-spacing: 1px; }
@@ -93,6 +97,7 @@
         </div>
     </div>
 
+    <!-- Auth Screen -->
     <div id="authScreen" class="auth-card">
         <div class="auth-header">
             <h2>PAYTAKE 🔒</h2>
@@ -144,6 +149,7 @@
         </div>
     </div>
 
+    <!-- Dashboard Screen -->
     <div id="dashboardScreen" style="display: none;">
         
         <div class="top-bar">
@@ -366,9 +372,4 @@
                     balance: 0,
                     history: []
                 });
-                alert("Account created successfully! Click OK to sign in.");
-                loginTab.click();
-                document.getElementById("loginPhone").value = phone;
-            }
-        } catch (e) {
-        
+                alert("Account created successfully! Click
