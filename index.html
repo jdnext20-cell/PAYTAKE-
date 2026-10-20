@@ -11,7 +11,6 @@
         body { background-color: #f0f2f5; display: flex; justify-content: center; min-height: 100vh; }
         .app-container { background: white; width: 100%; max-width: 420px; position: relative; box-shadow: 0 8px 30px rgba(0,0,0,0.1); overflow-x: hidden; min-height: 100vh; }
         
-        /* Auth Screen */
         .auth-card { padding: 30px 20px; }
         .auth-header { text-align: center; margin-bottom: 25px; }
         .auth-header h2 { color: #1976d2; font-size: 28px; font-weight: 800; }
@@ -28,7 +27,6 @@
         .phone-group { display: flex; gap: 8px; }
         .country-select { width: 45%; font-size: 13px; }
 
-        /* Top Bar */
         .top-bar { background: #1976d2; color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
         .top-bar .icon-btn { font-size: 20px; cursor: pointer; }
         .top-bar .brand-title { font-weight: bold; font-size: 19px; letter-spacing: 1px; }
@@ -353,7 +351,7 @@
         const pin = document.getElementById("regPin").value.trim();
 
         if (!name || !email || !phone || pin.length !== 4) {
-            alert("Please fill in all registration details correctly!");
+            alert("Mbonye amakuru aduzuye! Nyamuneka yuzuze neza imyirondoro yawe.");
             return;
         }
 
@@ -362,7 +360,7 @@
             const docSnap = await getDoc(userRef);
 
             if (docSnap.exists()) {
-                alert("Phone number is already registered!");
+                alert("Iyi nimero ya telefone yamaze kwiyandikisha!");
             } else {
                 await setDoc(userRef, {
                     fullName: name,
@@ -372,4 +370,5 @@
                     balance: 0,
                     history: []
                 });
-                alert("Account created successfully! Click
+                alert("Konti yaremwe neza! Kanda OK winjire.");
+                logi
