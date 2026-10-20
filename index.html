@@ -347,16 +347,19 @@
     document.getElementById("registerBtn").onclick = async () => {
         const name = document.getElementById("regName").value.trim();
         const email = document.getElementById("regEmail").value.trim();
-        const phone = document.getElementById("regPhone").value.trim().replace(/[^0-9]/g, '');
+        const phoneInput = document.getElementById("regPhone").value.trim().replace(/[^0-9]/g, '');
+        const countryCode = document.getElementById("regCountry").value;
         const pin = document.getElementById("regPin").value.trim();
 
-        if (!name || !email || !phone || pin.length !== 4) {
-            alert("Mbonye amakuru aduzuye! Nyamuneka yuzuze neza imyirondoro yawe.");
+        if (!name || !email || !phoneInput || pin.length !== 4) {
+            alert("Nyamuneka yuzuze neza imyirondoro yawe yose!");
             return;
         }
 
+        const fullPhone = countryCode + phoneInput;
+
         try {
-            const userRef = doc(db, "accounts", phone);
+            const userRef = doc(db, "accounts", fullPhone);
             const docSnap = await getDoc(userRef);
 
             if (docSnap.exists()) {
@@ -365,10 +368,7 @@
                 await setDoc(userRef, {
                     fullName: name,
                     email: email,
-                    phone: phone,
+                    phone: fullPhone,
                     pin: pin,
                     balance: 0,
-                    history: []
-                });
-                alert("Konti yaremwe neza! Kanda OK winjire.");
-                logi
+           
