@@ -1,374 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PAYTAKE - Global FinTech Portal</title>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f0f2f5; display: flex; justify-content: center; min-height: 100vh; }
-        .app-container { background: white; width: 100%; max-width: 420px; position: relative; box-shadow: 0 8px 30px rgba(0,0,0,0.1); overflow-x: hidden; min-height: 100vh; }
-        
-        .auth-card { padding: 30px 20px; }
-        .auth-header { text-align: center; margin-bottom: 25px; }
-        .auth-header h2 { color: #1976d2; font-size: 28px; font-weight: 800; }
-        .auth-header p { font-size: 13px; color: #666; margin-top: 4px; }
-        
-        .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #eee; }
-        .tab { flex: 1; text-align: center; padding: 12px; font-weight: bold; color: #777; cursor: pointer; }
-        .tab.active { color: #1976d2; border-bottom: 3px solid #1976d2; }
-        
-        input, select { width: 100%; padding: 12px; margin: 6px 0 14px 0; border-radius: 8px; border: 1px solid #ddd; background: #fafafa; font-size: 14px; outline: none; }
-        button { width: 100%; padding: 13px; background: #1976d2; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; margin-bottom: 8px; }
-        button:active { opacity: 0.8; }
-
-        .phone-group { display: flex; gap: 8px; }
-        .country-select { width: 45%; font-size: 13px; }
-
-        .top-bar { background: #1976d2; color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-        .top-bar .icon-btn { font-size: 20px; cursor: pointer; }
-        .top-bar .brand-title { font-weight: bold; font-size: 19px; letter-spacing: 1px; }
-
-        .welcome-banner { background: linear-gradient(135deg, #e3f2fd, #bbdefb); padding: 12px 16px; border-radius: 12px; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; border: 1px solid #90caf9; }
-        .welcome-banner i { font-size: 24px; color: #1976d2; }
-        .welcome-banner div { font-size: 12px; color: #0d47a1; font-weight: 600; line-height: 1.4; }
-
-        .dashboard-body { padding: 20px; }
-        .balance-card { background: linear-gradient(135deg, #1976d2, #0d47a1); color: white; padding: 22px 20px; border-radius: 16px; box-shadow: 0 8px 20px rgba(25, 118, 210, 0.3); margin-bottom: 20px; }
-        .balance-header { display: flex; justify-content: space-between; align-items: center; }
-        .balance-title { font-size: 12px; text-transform: uppercase; opacity: 0.85; letter-spacing: 1px; font-weight: 600; }
-        .balance-val { font-size: 30px; font-weight: 800; margin: 10px 0; }
-        .acc-info { font-size: 12px; opacity: 0.9; }
-
-        .section-label { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
-        .service-item { background: #f8f9fa; border-radius: 14px; padding: 16px 8px; text-align: center; cursor: pointer; border: 1px solid #eef0f2; }
-        .service-item:hover { background: #eef5ff; border-color: #1976d2; }
-        .service-icon { font-size: 22px; color: #1976d2; margin-bottom: 8px; }
-        .service-name { font-size: 12px; font-weight: 600; color: #333; }
-
-        .sidebar-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 99; display: none; }
-        .sidebar { position: absolute; top: 0; left: -280px; width: 280px; height: 100%; background: white; z-index: 100; transition: 0.3s ease; display: flex; flex-direction: column; }
-        .sidebar.active { left: 0; }
-        .sidebar-header { background: #1976d2; color: white; padding: 25px 20px; }
-        .sidebar-menu { list-style: none; padding: 15px 0; flex: 1; }
-        .sidebar-menu li { padding: 14px 20px; font-size: 14px; font-weight: 600; color: #444; display: flex; align-items: center; gap: 12px; cursor: pointer; }
-
-        .modal-screen { display: none; background: white; padding: 18px; border-radius: 14px; border: 1px solid #e0e0e0; margin-bottom: 20px; }
-        .record-card { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #f9fbfd; border-radius: 10px; margin-bottom: 10px; font-size: 13px; border-left: 4px solid #1976d2; }
-        .receipt-btn { background: #6c757d; font-size: 11px; padding: 5px 10px; width: auto; margin: 0; border-radius: 6px; }
-
-        .receipt-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; display: none; justify-content: center; align-items: center; }
-        .receipt-box { background: white; width: 90%; max-width: 340px; padding: 24px; border-radius: 16px; text-align: center; }
-        .receipt-title { font-size: 19px; font-weight: 800; color: #1976d2; margin-bottom: 15px; }
-        .receipt-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px dashed #e0e0e0; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAYTAKE — Demo Portal</title>
+<style>
+:root{--blue:#1769aa;--navy:#103b68;--bg:#f3f6fb;--green:#198754;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,Segoe UI,Arial;color:#172536}
+button,input,select{font:inherit}button{border:0;border-radius:9px;padding:12px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+input,select{width:100%;padding:12px;border:1px solid #d5deea;border-radius:9px;background:#fff;margin:6px 0 14px}
+.wrap{max-width:480px;min-height:100vh;margin:auto;background:#fff;box-shadow:0 8px 30px #193b5b14}
+header{background:var(--blue);color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.content{padding:20px}
+.notice{background:#fff5d9;border:1px solid #f0d98b;padding:11px 13px;border-radius:10px;font-size:12px;margin-bottom:17px;color:#624b08}
+.auth{padding:28px 22px}.auth h1{text-align:center;color:var(--blue);margin:8px 0}.muted{color:#68788a;font-size:13px}
+.tabs{display:flex;border-bottom:1px solid #e3e8ef;margin:22px 0}.tabs button{flex:1;background:none;color:#667;padding:10px;border-radius:0}.tabs button.active{color:var(--blue);border-bottom:3px solid var(--blue)}
+label{font-size:12px;font-weight:750}.full{width:100%}
+.balance{background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;border-radius:16px;padding:22px;margin:15px 0 20px}
+.balance small{opacity:.85;text-transform:uppercase;letter-spacing:1px}.amount{font-size:30px;font-weight:850;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 22px}
+.service{background:#f4f8fd;border:1px solid #e3edf8;border-radius:12px;padding:16px 5px;text-align:center;color:#174d7d;font-weight:700;font-size:12px;cursor:pointer}
+.service span{display:block;font-size:23px;margin-bottom:5px}
+.panel{display:none;border:1px solid #e0e8f1;border-radius:12px;padding:15px;margin:12px 0 20px}.panel.show{display:block}
+.panel h3{margin:0 0 12px}.row{display:flex;gap:9px}.row>*{flex:1}
+.entry{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #edf1f5;font-size:13px}
+.positive{color:var(--green);font-weight:800}.negative{color:var(--red);font-weight:800}
+.secondary{background:#637487}.danger{background:#b83232}.tiny{font-size:11px;color:#758396}
+#app{display:none}.hidden{display:none!important}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-
-<div class="app-container">
-
-    <div id="overlay" class="sidebar-overlay"></div>
-    <div id="sidebar" class="sidebar">
-        <div class="sidebar-header">
-            <i class="fa-solid fa-circle-user" style="font-size: 44px; margin-bottom: 10px;"></i>
-            <h4 id="sideName">User Name</h4>
-            <p id="sideEmail" style="font-size: 12px; opacity: 0.85;">user@email.com</p>
-            <p id="sideCountry" style="font-size: 11px; opacity: 0.9; margin-top: 4px; font-weight: bold;">🇷🇼 Rwanda</p>
-        </div>
-        <ul class="sidebar-menu">
-            <li id="menuSecBtn"><i class="fa-solid fa-shield-halved" style="color:#1976d2;"></i> Reset Security PIN</li>
-            <li id="menuLogout" style="color: #d32f2f;"><i class="fa-solid fa-right-from-bracket" style="color:#d32f2f;"></i> Log Out</li>
-        </ul>
-    </div>
-
-    <div id="receiptModal" class="receipt-modal-overlay">
-        <div class="receipt-box">
-            <div class="receipt-title">PAYTAKE RECEIPT 🧾</div>
-            <div class="receipt-row"><span>Type:</span><strong id="rType">-</strong></div>
-            <div class="receipt-row"><span>Amount:</span><strong id="rAmount">-</strong></div>
-            <div class="receipt-row"><span>Time:</span><strong id="rTime">-</strong></div>
-            <div class="receipt-row"><span>Status:</span><strong style="color:green;">SUCCESSFUL</strong></div>
-            <button id="closeReceiptBtn" style="margin-top: 18px; background: #333;">Close Receipt</button>
-        </div>
-    </div>
-
-    <!-- Auth Screen -->
-    <div id="authScreen" class="auth-card">
-        <div class="auth-header">
-            <h2>PAYTAKE 🔒</h2>
-            <p>Smart, Secure & Seamless Global Payments</p>
-        </div>
-
-        <div id="authTabs" class="tabs">
-            <span id="loginTab" class="tab active">Sign In</span>
-            <span id="regTab" class="tab">Register</span>
-        </div>
-
-        <div id="loginForm">
-            <label style="font-size: 12px; font-weight: bold;">Phone Number</label>
-            <input type="text" id="loginPhone" placeholder="078XXXXXXX">
-
-            <label style="font-size: 12px; font-weight: bold;">4-Digit Security PIN</label>
-            <input type="password" id="loginPin" maxlength="4" placeholder="****">
-
-            <button id="loginBtn">Sign In to Account</button>
-        </div>
-
-        <div id="registerForm" style="display: none;">
-            <label style="font-size: 12px; font-weight: bold;">Full Name</label>
-            <input type="text" id="regName" placeholder="e.g. Jean Damour">
-
-            <label style="font-size: 12px; font-weight: bold;">Email Address</label>
-            <input type="email" id="regEmail" placeholder="name@example.com">
-
-            <label style="font-size: 12px; font-weight: bold;">Country & Mobile Number</label>
-            <div class="phone-group">
-                <select id="regCountry" class="country-select">
-                    <option value="250">🇷🇼 Rwanda (+250)</option>
-                    <option value="254">🇰🇪 Kenya (+254)</option>
-                    <option value="256">🇺🇬 Uganda (+256)</option>
-                    <option value="255">🇹🇿 Tanzania (+255)</option>
-                    <option value="1">🇺🇸 USA (+1)</option>
-                    <option value="33">🇫🇷 France (+33)</option>
-                    <option value="32">🇧🇪 Belgium (+32)</option>
-                    <option value="971">🇦🇪 UAE / Dubai (+971)</option>
-                    <option value="44">🇬🇧 UK (+44)</option>
-                </select>
-                <input type="text" id="regPhone" placeholder="078XXXXXXX">
-            </div>
-
-            <label style="font-size: 12px; font-weight: bold;">Create 4-Digit Security PIN</label>
-            <input type="password" id="regPin" maxlength="4" placeholder="****">
-
-            <button id="registerBtn" style="background: #28a745;">Create Global Account</button>
-        </div>
-    </div>
-
-    <!-- Dashboard Screen -->
-    <div id="dashboardScreen" style="display: none;">
-        
-        <div class="top-bar">
-            <i class="fa-solid fa-bars icon-btn" id="openMenuBtn"></i>
-            <span class="brand-title">PAYTAKE</span>
-            <i class="fa-solid fa-circle-user icon-btn"></i>
-        </div>
-
-        <div class="dashboard-body">
-            
-            <div class="welcome-banner">
-                <i class="fa-solid fa-hand-holding-heart"></i>
-                <div>Welcome back! Your finances are safe, fast, and accessible 24/7.</div>
-            </div>
-
-            <div class="balance-card">
-                <div class="balance-header">
-                    <span class="balance-title">Available Balance</span>
-                    <i class="fa-solid fa-eye icon-btn" id="toggleBalanceEye"></i>
-                </div>
-                <div class="balance-val" id="clientBalance">0 RWF</div>
-                <div class="acc-info">Account Number: <span id="accNoDisplay">-</span></div>
-            </div>
-
-            <div class="section-label">
-                <span>Quick Services</span>
-                <small style="color:#1976d2; font-size:11px; font-weight:600;">Instant & Secure</small>
-            </div>
-            
-            <div class="services-grid">
-                <div class="service-item" id="btnSendService">
-                    <i class="fa-solid fa-paper-plane service-icon"></i>
-                    <div class="service-name">Send Money</div>
-                </div>
-                <div class="service-item" id="btnWithdrawService">
-                    <i class="fa-solid fa-hand-holding-dollar service-icon"></i>
-                    <div class="service-name">Withdraw</div>
-                </div>
-                <div class="service-item" id="btnAirtimeService">
-                    <i class="fa-solid fa-mobile-screen service-icon"></i>
-                    <div class="service-name">Airtime/Data</div>
-                </div>
-                <div class="service-item" id="btnPayBillsService">
-                    <i class="fa-solid fa-file-invoice-dollar service-icon"></i>
-                    <div class="service-name">Pay Bills</div>
-                </div>
-                <div class="service-item" id="btnCardService">
-                    <i class="fa-solid fa-credit-card service-icon"></i>
-                    <div class="service-name">Virtual Card</div>
-                </div>
-                <div class="service-item" id="btnBankService">
-                    <i class="fa-solid fa-building-columns service-icon"></i>
-                    <div class="service-name">Bank Transfer</div>
-                </div>
-            </div>
-
-            <div id="sendModal" class="modal-screen">
-                <div class="section-label">💸 Send Money (P2P Transfer)</div>
-                <input type="text" id="receiverPhone" placeholder="Recipient Phone Number">
-                <input type="number" id="sendAmount" placeholder="Amount (RWF)">
-                <button id="sendMoneyBtn">Confirm & Send Money</button>
-            </div>
-
-            <div id="withdrawModal" class="modal-screen">
-                <div class="section-label">🏧 Request Cash Withdrawal</div>
-                <input type="number" id="withdrawAmount" placeholder="Amount to Withdraw (RWF)">
-                <button id="withdrawBtn" style="background: #ff9800;">Submit Cash Request</button>
-            </div>
-
-            <div id="airtimeModal" class="modal-screen">
-                <div class="section-label">📱 Airtime & Internet Bundles</div>
-                <select id="airtimeProvider">
-                    <option value="MTN Rwanda">MTN Rwanda</option>
-                    <option value="Airtel Rwanda">Airtel Rwanda</option>
-                    <option value="Safaricom Kenya">Safaricom Kenya</option>
-                </select>
-                <input type="text" id="airtimePhone" placeholder="Target Phone Number">
-                <input type="number" id="airtimeAmount" placeholder="Amount (RWF)">
-                <button id="buyAirtimeBtn" style="background: #28a745;">Buy Airtime Now</button>
-            </div>
-
-            <div id="billsModal" class="modal-screen">
-                <div class="section-label">📄 Pay Utility Bills</div>
-                <select id="billType">
-                    <option value="EUCL Cash Power">EUCL Cash Power</option>
-                    <option value="WASAC Water">WASAC Water</option>
-                    <option value="Canal+ Subscription">Canal+ Subscription</option>
-                </select>
-                <input type="text" id="billAccount" placeholder="Meter / Card Number">
-                <input type="number" id="billAmount" placeholder="Amount (RWF)">
-                <button id="payBillBtn" style="background: #17a2b8;">Process Bill Payment</button>
-            </div>
-
-            <div id="cardModal" class="modal-screen">
-                <div class="section-label">💳 PAYTAKE Virtual Visa Card</div>
-                <p style="font-size: 12px; color: #555; margin-bottom: 12px;">Create an instant USD virtual card for shopping online.</p>
-                <button onclick="alert('Virtual Card feature is under activation!')" style="background: #6f42c1;">Request Virtual Card</button>
-            </div>
-
-            <div id="bankModal" class="modal-screen">
-                <div class="section-label">🏦 Bank Account Deposit</div>
-                <select id="bankName">
-                    <option value="BK (Bank of Kigali)">BK (Bank of Kigali)</option>
-                    <option value="Equity Bank">Equity Bank Rwanda</option>
-                </select>
-                <input type="text" id="bankAccNo" placeholder="Bank Account Number">
-                <input type="number" id="bankAmount" placeholder="Amount (RWF)">
-                <button onclick="alert('Bank Transfer Request Submitted!')" style="background: #20c997;">Send to Bank Account</button>
-            </div>
-
-            <div id="securityModal" class="modal-screen">
-                <div class="section-label">🔑 Security (Reset PIN Code)</div>
-                <button id="sendCodeBtn" style="background: #6c757d;">1. Send Verification OTP to Email</button>
-                <div id="otpBox" style="display:none; margin-top: 10px;">
-                    <input type="text" id="inputOtp" placeholder="Enter Email Verification OTP">
-                    <input type="password" id="newPinCode" maxlength="4" placeholder="New 4-Digit PIN">
-                    <button id="confirmPinBtn" style="background: #28a745;">2. Confirm New PIN</button>
-                </div>
-            </div>
-
-            <div class="section-label">Recent Activity Ledger</div>
-            <div id="recordsList">
-                <p style="color: #777; font-size: 12px; text-align: center;">No activity recorded yet...</p>
-            </div>
-
-        </div>
-    </div>
-
+<div class="wrap">
+<header><span class="brand">PAYTAKE</span><button id="logout" class="secondary hidden">Log out</button></header>
+<section id="auth" class="auth">
+ <div class="notice"><b>DEMO ONLY:</b> This is a local prototype. It does not move real money, connect to banks/mobile money, or store data on a secure server. Do not enter real passwords, PINs, or financial details.</div>
+ <h1>PAYTAKE</h1><p class="muted" style="text-align:center">Smart payments portal — interactive demo</p>
+ <div class="tabs"><button id="tabLogin" class="active">Sign in</button><button id="tabRegister">Register</button></div>
+ <form id="loginForm">
+  <label>Demo email</label><input id="loginEmail" type="email" required placeholder="you@example.com">
+  <label>Demo password</label><input id="loginPassword" type="password" required minlength="4" placeholder="At least 4 characters">
+  <button class="full">Sign in</button>
+ </form>
+ <form id="registerForm" class="hidden">
+  <label>Full name</label><input id="regName" required maxlength="70" placeholder="Full name">
+  <label>Email</label><input id="regEmail" type="email" required placeholder="you@example.com">
+  <label>Phone (optional)</label><input id="regPhone" maxlength="20" placeholder="+250...">
+  <label>Create demo password</label><input id="regPassword" type="password" minlength="4" required placeholder="At least 4 characters">
+  <button class="full">Create demo account</button>
+ </form>
+ <p class="tiny">Demo account data is stored only in this browser's local storage. Clearing browser data removes it.</p>
+</section>
+<main id="app">
+ <div class="content">
+  <div class="notice"><b>Simulation mode.</b> All balances and transactions below are fictional and remain on this device.</div>
+  <div class="muted" id="welcome">Welcome</div>
+  <div class="balance"><small>Available demo balance</small><div class="amount" id="balance">0 RWF</div><div class="tiny" style="color:#e5efff">Demo account: <span id="accountNo">—</span></div></div>
+  <b>Quick services</b>
+  <div class="grid">
+   <div class="service" data-panel="send"><span>↗</span>Send money</div>
+   <div class="service" data-panel="withdraw"><span>⇩</span>Withdraw</div>
+   <div class="service" data-panel="airtime"><span>▣</span>Airtime/data</div>
+   <div class="service" data-panel="bills"><span>▤</span>Pay bills</div>
+   <div class="service" data-panel="card"><span>▣</span>Virtual card</div>
+   <div class="service" data-panel="bank"><span>🏦</span>Bank transfer</div>
+  </div>
+  <section class="panel" id="send"><h3>Send money — demo</h3><label>Recipient phone / reference</label><input id="sendTo" placeholder="Demo recipient"><label>Amount (RWF)</label><input id="sendAmount" type="number" min="1" step="1"><button class="full" data-action="send">Simulate transfer</button></section>
+  <section class="panel" id="withdraw"><h3>Withdrawal request — demo</h3><label>Amount (RWF)</label><input id="withdrawAmount" type="number" min="1" step="1"><button class="full" data-action="withdraw">Create demo request</button></section>
+  <section class="panel" id="airtime"><h3>Airtime / data — demo</h3><label>Provider</label><select id="provider"><option>MTN Rwanda</option><option>Airtel Rwanda</option><option>Safaricom Kenya</option></select><label>Phone number</label><input id="airPhone" placeholder="Recipient phone"><label>Amount (RWF)</label><input id="airAmount" type="number" min="1"><button class="full" data-action="airtime">Simulate purchase</button></section>
+  <section class="panel" id="bills"><h3>Bill payment — demo</h3><label>Bill type</label><select id="billType"><option>Electricity</option><option>Water</option><option>TV subscription</option></select><label>Customer / meter reference</label><input id="billRef" placeholder="Demo reference"><label>Amount (RWF)</label><input id="billAmount" type="number" min="1"><button class="full" data-action="bill">Simulate bill payment</button></section>
+  <section class="panel" id="card"><h3>Virtual card</h3><p class="muted">Card issuing is not connected in this demo. No card details are created.</p><button class="full secondary" id="cardInfo">View status</button></section>
+  <section class="panel" id="bank"><h3>Bank transfer — demo</h3><label>Bank</label><select id="bankName"><option>Bank of Kigali</option><option>Equity Bank Rwanda</option></select><label>Demo account reference</label><input id="bankRef" placeholder="Reference only"><label>Amount (RWF)</label><input id="bankAmount" type="number" min="1"><button class="full" data-action="bank">Create demo request</button></section>
+  <b>Recent activity</b><div id="history" style="margin-top:8px"><p class="muted">No activity yet.</p></div>
+ </div>
+</main>
 </div>
-
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, doc, onSnapshot, getDoc, setDoc, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDQ2-iY9iFHriHJ_hMQkMe3Jn",
-      authDomain: "paytake-dd1fb.firebaseapp.com",
-      projectId: "paytake-dd1fb",
-      storageBucket: "paytake-dd1fb.firebasestorage.app",
-      messagingSenderId: "479656639266",
-      appId: "1:479656639266:web:991b933d1376"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    let unsubscribe = null;
-    let currentUser = null;
-    let generatedOtp = null;
-    let isBalanceHidden = false;
-    let rawBalance = 0;
-
-    const sidebar = document.getElementById("sidebar");
-    const overlay = document.getElementById("overlay");
-
-    document.getElementById("openMenuBtn").onclick = () => {
-        sidebar.classList.add("active");
-        overlay.style.display = "block";
-    };
-
-    overlay.onclick = () => {
-        sidebar.classList.remove("active");
-        overlay.style.display = "none";
-    };
-
-    document.getElementById("toggleBalanceEye").onclick = () => {
-        isBalanceHidden = !isBalanceHidden;
-        const balElement = document.getElementById("clientBalance");
-        const eyeIcon = document.getElementById("toggleBalanceEye");
-
-        if (isBalanceHidden) {
-            balElement.innerText = "•••••• RWF";
-            eyeIcon.classList.replace("fa-eye", "fa-eye-slash");
-        } else {
-            balElement.innerText = rawBalance.toLocaleString() + " RWF";
-            eyeIcon.classList.replace("fa-eye-slash", "fa-eye");
-        }
-    };
-
-    const loginTab = document.getElementById("loginTab");
-    const regTab = document.getElementById("regTab");
-
-    loginTab.onclick = () => {
-        loginTab.classList.add("active");
-        regTab.classList.remove("active");
-        document.getElementById("loginForm").style.display = "block";
-        document.getElementById("registerForm").style.display = "none";
-    };
-
-    regTab.onclick = () => {
-        regTab.classList.add("active");
-        loginTab.classList.remove("active");
-        document.getElementById("registerForm").style.display = "block";
-        document.getElementById("loginForm").style.display = "none";
-    };
-
-    document.getElementById("registerBtn").onclick = async () => {
-        const name = document.getElementById("regName").value.trim();
-        const email = document.getElementById("regEmail").value.trim();
-        const phoneInput = document.getElementById("regPhone").value.trim().replace(/[^0-9]/g, '');
-        const countryCode = document.getElementById("regCountry").value;
-        const pin = document.getElementById("regPin").value.trim();
-
-        if (!name || !email || !phoneInput || pin.length !== 4) {
-            alert("Nyamuneka yuzuze neza imyirondoro yawe yose!");
-            return;
-        }
-
-        const fullPhone = countryCode + phoneInput;
-
-        try {
-            const userRef = doc(db, "accounts", fullPhone);
-            const docSnap = await getDoc(userRef);
-
-            if (docSnap.exists()) {
-                alert("Iyi nimero ya telefone yamaze kwiyandikisha!");
-            } else {
-                await setDoc(userRef, {
-                    fullName: name,
-                    email: email,
-                    phone: fullPhone,
-                    pin: pin,
-                    balance: 0,
-           
+<script>
+const $=id=>document.getElementById(id);
+const KEY='paytake_demo_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"users":{},"session":null}');
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function active(){return db.session?db.users[db.session]:null}
+function fmt(n){return Number(n||0).toLocaleString('en-US')+' RWF'}
+function accountId(email){return 'PT-DEMO-'+email.replace(/[^a-z0-9]/gi,'').slice(0,8).toUpperCase()}
+function showApp(){let u=active();$('auth').style.display=u?'none':'block';$('app').style.display=u?'block':'none';$('logout').classList.toggle('hidden',!u);if(!u)return;$('welcome').textContent='Welcome, '+u.name;$('balance').textContent=fmt(u.balance);$('accountNo').textContent=u.account;$('history').innerHTML=u.history.length?u.history.slice().reverse().map(x=>`<div class="entry"><span><b>${escapeHtml(x.type)}</b><br><span class="tiny">${escapeHtml(x.detail)} · ${escapeHtml(x.time)}</span></span><span class="${x.amount>=0?'positive':'negative'}">${x.amount>=0?'+':'−'}${fmt(Math.abs(x.amount))}</span></div>`).join(''):'<p class="muted">No activity yet.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('tabLogin').onclick=()=>{ $('loginForm').classList.remove('hidden');$('registerForm').classList.add('hidden');$('tabLogin').classList.add('active');$('tabRegister').classList.remove('active')};
+$('tabRegister').onclick=()=>{$('registerForm').classList.remove('hidden');$('loginForm').classList.add('hidden');$('tabRegister').classList.add('active');$('tabLogin').classList.remove('active')};
+$('registerForm').onsubmit=e=>{e.preventDefault();let email=$('regEmail').value.trim().toLowerCase();if(db.users[email])return alert('An account with this email already exists in this browser.');db.users[email]={name:$('regName').value.trim(),phone:$('regPhone').value.trim(),password:$('regPassword').value,balance:100000,account:accountId(email),history:[]};db.session=email;save();showApp();alert('Demo account created. Starting balance is fictional: 100,000 RWF.')};
+$('loginForm').onsubmit=e=>{e.preventDefault();let email=$('loginEmail').value.trim().toLowerCase(),u=db.users[email];if(!u||u.password!==$('loginPassword').value)return alert('Incorrect demo email or password.');db.session=email;save();showApp()};
+$('logout').onclick=()=>{db.session=null;save();document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));showApp()};
+document.querySelectorAll('.service').forEach(el=>el.onclick=()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));$(el.dataset.panel).classList.add('show');$(el.dataset.panel).scrollIntoView({behavior:'smooth',block:'nearest'})});
+function amount(id){let n=Number($(id).value);if(!Number.isSafeInteger(n)||n<=0)throw Error('Enter a valid positive whole-number amount.');return n}
+function record(type,detail,amt){let u=active();u.history.push({type,detail,amount:amt,time:new Date().toLocaleString()});save();showApp()}
+document.querySelectorAll('[data-action]').forEach(btn=>btn.onclick=()=>{try{let u=active(),a=0,type='',detail='';switch(btn.dataset.action){
+case'send':a=amount('sendAmount');if(!$('sendTo').value.trim())throw Error('Enter a demo recipient.');if(a>u.balance)throw Error('Insufficient demo balance.');u.balance-=a;type='Demo transfer';detail='To '+$('sendTo').value.trim();break;
+case'withdraw':a=amount('withdrawAmount');if(a>u.balance)throw Error('Insufficient demo balance.');type='Demo withdrawal request';detail='Request created — not paid';break;
+case'airtime':a=amount('airAmount');if(!$('airPhone').value.trim())throw Error('Enter a phone reference.');if(a>u.balance)throw Error('Insufficient demo balance.');u.balance-=a;type='Demo airtime';detail=$('provider').value+' · '+$('airPhone').value.trim();break;
+case'bill':a=amount('billAmount');if(!$('billRef').value.trim())throw Error('Enter a demo bill reference.');if(a>u.balance)throw Error('Insufficient demo balance.');u.balance-=a;type='Demo bill payment';detail=$('billType').value+' · '+$('billRef').value.trim();break;
+case'bank':a=amount('bankAmount');if(!$('bankRef').value.trim())throw Error('Enter a demo bank reference.');if(a>u.balance)throw Error('Insufficient demo balance.');type='Demo bank request';detail=$('bankName').value+' · Request only';break;
+}record(type,detail,-a);alert('Demo action recorded locally. No real money was moved or payment made.');}catch(err){alert(err.message)}});
+$('cardInfo').onclick=()=>alert('Virtual card issuing is not connected in this demo.');
+showApp();
+</script>
+</body>
+</html>
